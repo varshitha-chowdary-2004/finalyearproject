@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Graphs</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .chart-container {
+            width: 800px;
+            height: 450px;
+            margin-bottom: 80px;
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chart-container" id="container1">
+        <h2>Graph 1: RMSE Comparison</h2>
+        <canvas id="chart1"></canvas>
+    </div>
+
+    <div class="chart-container" id="container2">
+        <h2>Graph 2: Recommendation Quality Metrics</h2>
+        <canvas id="chart2"></canvas>
+    </div>
+
+    <div class="chart-container" id="container3">
+        <h2>Graph 3: Blockchain Gas Consumption</h2>
+        <canvas id="chart3"></canvas>
+    </div>
+
+    <script>
+        Chart.defaults.font.size = 14;
+        Chart.defaults.color = '#333';
+
+        // Graph 1: RMSE
+        new Chart(document.getElementById('chart1'), {
+            type: 'bar',
+            data: {
+                labels: ['SVD Baseline', 'Hybrid Model (SVD + Semantic)'],
+                datasets: [{
+                    label: 'RMSE Value',
+                    data: [3.4342, 1.3036],
+                    backgroundColor: ['#999999', '#004c8c'],
+                    borderColor: '#333',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: true }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Root Mean Square Error (RMSE)', font: { size: 16, weight: 'bold' } }
+                    },
+                    x: {
+                        title: { display: true, text: 'Recommendation Model', font: { size: 16, weight: 'bold' } }
+                    }
+                }
+            }
+        });
+
+        // Graph 2: Metrics
+        new Chart(document.getElementById('chart2'), {
+            type: 'bar',
+            data: {
+                labels: ['Precision@3', 'HitRate@10', 'MRR@10'],
+                datasets: [{
+                    label: 'Metric Value',
+                    data: [0.9247, 0.29, 0.0452],
+                    backgroundColor: ['#0077b6', '#00b4d8', '#90e0ef'],
+                    borderColor: '#333',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1.0,
+                        title: { display: true, text: 'Score (Range 0-1)', font: { size: 16, weight: 'bold' } }
+                    },
+                    x: {
+                        title: { display: true, text: 'Performance Metric', font: { size: 16, weight: 'bold' } }
+                    }
+                }
+            }
+        });
+
+        // Graph 3: Gas
+        new Chart(document.getElementById('chart3'), {
+            type: 'bar',
+            data: {
+                labels: ['Tutor Verification', 'Session Booking', 'Session Start', 'Recording Register', 'Session End', 'Review Submission'],
+                datasets: [{
+                    label: 'Gas Units',
+                    data: [23760, 22080, 21510, 24100, 22980, 23070],
+                    backgroundColor: '#1d3557',
+                    borderColor: '#333',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Gas Units Used', font: { size: 16, weight: 'bold' } }
+                    },
+                    x: {
+                        ticks: {
+                            autoSkip: false,
+                            maxRotation: 45,
+                            minRotation: 45
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
